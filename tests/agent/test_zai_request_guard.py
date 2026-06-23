@@ -24,6 +24,13 @@ def test_zai_guard_is_active_only_for_zai_provider():
     assert is_zai_provider(SimpleNamespace(provider=None)) is False
 
 
+def test_default_max_concurrent_matches_zai_pro_plan(monkeypatch):
+    import agent.zai_request_guard as guard
+
+    monkeypatch.delenv("HERMES_ZAI_MAX_CONCURRENT_REQUESTS", raising=False)
+    assert guard._max_concurrent() == 10
+
+
 def test_zai_guard_context_runs_callable_for_zai(monkeypatch):
     import agent.zai_request_guard as guard
 
